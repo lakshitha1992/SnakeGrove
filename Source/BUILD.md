@@ -66,8 +66,7 @@ SnakeGrove.exe and SnakeGrove.sha256 (a single SHA-256 hex digest).
 The checksum detects incomplete or mismatched downloads. The release
 publisher is trusted for both files.
 
-For a new version update FILEVERSION, PRODUCTVERSION, both string versions
-and the About text in grove.rc. Update README.txt. Push the changes and
+For a new version update both version definitions in Source/version.h and README.txt. Push the changes and
 a matching version tag such as v1.0.1. The Windows release workflow
 publishes all four assets. Running the workflow manually on a branch
 builds a test artifact without publishing a release.

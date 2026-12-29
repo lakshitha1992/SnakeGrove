@@ -12,8 +12,8 @@ AppName=Snake Grove
 AppVersion={#Version}
 AppPublisher=Pulseware
 AppPublisherURL=https://pulseware.online/snake-grove
-AppSupportURL={#Repo}
-AppUpdatesURL={#Repo}/releases/latest
+AppSupportURL=https://pulseware.online/snake-grove
+AppUpdatesURL=https://pulseware.online/snake-grove
 DefaultDirName={localappdata}\Programs\Snake Grove
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -29,7 +29,7 @@ SolidCompression=yes
 
 [Messages]
 #ifdef Online
-WelcomeLabel2=Setup downloads the latest stable Snake Grove release from GitHub. An internet connection is required.
+WelcomeLabel2=Setup downloads the latest stable Snake Grove release. An internet connection is required.
 #else
 WelcomeLabel2=Setup includes Snake Grove {#Version}. You can install and play offline.
 #endif
@@ -61,7 +61,7 @@ var
 procedure InitializeWizard;
 begin
   Progress := CreateDownloadPage('Downloading Snake Grove',
-    'Getting the latest stable release from GitHub...', nil);
+    'Getting the latest stable release...', nil);
 end;
 
 function NextButtonClick(CurPageID: Integer): Boolean;
@@ -86,7 +86,7 @@ begin
     except
       Result := False;
       if not Progress.AbortedByUser then
-        SuppressibleMsgBox('Download failed. Check the GitHub release or use the offline installer.'
+        SuppressibleMsgBox('Download failed. Check your connection or use the offline installer.'
           + #13#10 + GetExceptionMessage, mbError, MB_OK, IDOK);
     end;
   finally

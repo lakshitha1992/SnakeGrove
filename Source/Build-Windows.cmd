@@ -10,7 +10,7 @@ if errorlevel 1 goto :missing
 echo Building Snake Grove for Windows x64...
 windres grove.rc -O coff -o resource.o
 if errorlevel 1 goto :failed
-gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -municode -mwindows -static -s -o SnakeGrove.exe windows.c about.c cJSON.c game.c app.c save.c sound.c art.c board.c pixel.c ui.c resource.o -lgdi32 -luser32 -lshell32 -lwinmm -lwinhttp -lm
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -municode -mwindows -static -s -o SnakeGrove.exe windows.c update.c about.c cJSON.c game.c app.c save.c sound.c art.c board.c pixel.c ui.c resource.o -lgdi32 -luser32 -lshell32 -lwinmm -lwinhttp -lcrypt32 -lm
 if errorlevel 1 goto :failed
 echo Built "%CD%\SnakeGrove.exe"
 exit /b 0

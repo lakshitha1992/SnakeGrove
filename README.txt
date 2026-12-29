@@ -1,4 +1,4 @@
-SNAKE GROVE    /    1.0    /    WINDOWS x64
+SNAKE GROVE    /    1.0.1  /    WINDOWS x64
 
 Extract the ZIP and double-click SnakeGrove.exe. No installer, Python,
 internet connection or administrator privileges are needed to play.
@@ -76,6 +76,10 @@ https://github.com/lakshitha1992/SnakeGrove/releases/latest
 SnakeGrove-Offline-Setup.exe includes the game and works without internet.
 SnakeGrove-Online-Setup.exe downloads the latest stable game from GitHub
 and checks its SHA-256 checksum before installation. Both installers use
-the same per-user location. Close the game before updating. Open About
-(F2) and choose Latest release to find updates, or rerun online setup.
+the same per-user location. Close the game before running either installer.
+Starting with 1.0.1, Snake Grove checks for updates on launch. You can
+also choose About (F2) > Check for updates. Accept the prompt to download,
+verify and restart the same game. Scores and settings are preserved.
+Updates need write access to the game folder. Offline play still works.
+Version 1.0.0 needs a one-time install of 1.0.1 or newer.
 Uninstall from Windows Settings. Your scores stay in your profile.

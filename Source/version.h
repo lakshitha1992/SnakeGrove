@@ -1,0 +1,2 @@
+#define GAME_VERSION "1.0.1"
+#define GAME_VERSION_NUM 1,0,1,0

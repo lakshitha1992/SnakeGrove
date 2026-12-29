@@ -15,6 +15,7 @@
 #include "save.h"
 #include "sound.h"
 #include "about.h"
+#include "update.h"
 
 static const wchar_t className[] = L"SnakeGrove.GameWindow.1";
 static App app;
@@ -197,6 +198,8 @@ static LRESULT CALLBACK handleWindow(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
             return -1;
         return 0;
     case WM_TIMER:
+        if (IsWindowEnabled(w) && !IsIconic(w))
+            pollUpdates(w, app.panel == MAIN && (app.g.state == READY || app.g.state == FINISHED));
         if (!IsIconic(w)) {
             tick();
             finishFrame(w);
@@ -340,6 +343,7 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmd, int show) {
     layout(hwnd);
     ShowWindow(hwnd, show);
     UpdateWindow(hwnd);
+    checkUpdates(hwnd, FALSE);
     MSG msg = {0};
     while (GetMessageW(&msg, NULL, 0, 0) > 0) {
         TranslateMessage(&msg);
@@ -348,5 +352,6 @@ int WINAPI wWinMain(HINSTANCE inst, HINSTANCE prev, PWSTR cmd, int show) {
     DeleteObject(bars);
     if (singleton)
         CloseHandle(singleton);
+    restartUpdatedGame();
     return (int)msg.wParam;
 }

@@ -1,9 +1,10 @@
 #include <windows.h>
+#include "version.h"
 101 ICON "art/grove.ico"
 1 RT_MANIFEST "grove.manifest"
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION GAME_VERSION_NUM
+PRODUCTVERSION GAME_VERSION_NUM
 FILEOS VOS_NT_WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -12,11 +13,11 @@ BEGIN
   BLOCK "040904B0"
   BEGIN
    VALUE "FileDescription", "Snake Grove"
-   VALUE "FileVersion", "1.0.0"
+   VALUE "FileVersion", GAME_VERSION
    VALUE "InternalName", "SnakeGrove"
    VALUE "OriginalFilename", "SnakeGrove.exe"
    VALUE "ProductName", "Snake Grove"
-   VALUE "ProductVersion", "1.0.0"
+   VALUE "ProductVersion", GAME_VERSION
   END
  END
  BLOCK "VarFileInfo"
@@ -30,11 +31,11 @@ STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAM
 CAPTION "About Snake Grove"
 FONT 9, "Segoe UI"
 BEGIN
-    LTEXT "Snake Grove  1.0   /   Pulseware", 211, 13, 10, 247, 12
+    LTEXT "Snake Grove   /   Pulseware", 211, 13, 10, 247, 12
     LTEXT "Collect apples and grow your snake in Classic, Trail and Rush.", 212, 13, 25, 247, 13
     PUSHBUTTON "https://pulseware.online/snake-grove", 201, 13, 41, 247, 18
-    PUSHBUTTON "GitHub", 205, 13, 63, 120, 18
-    PUSHBUTTON "Latest release", 206, 140, 63, 120, 18
+    PUSHBUTTON "Check for updates", 205, 13, 63, 247, 18
+
     GROUPBOX "Check your license", 213, 10, 90, 253, 107
     LTEXT "Verify sends both fields to Pulseware. They are not saved.", 214, 19, 104, 235, 15
     LTEXT "&Email", 215, 19, 125, 48, 12
@@ -44,4 +45,12 @@ BEGIN
     LTEXT "Optional. You can play offline.", 204, 19, 166, 229, 26
     DEFPUSHBUTTON "&Verify", IDOK, 132, 205, 61, 17
     PUSHBUTTON "Close", IDCANCEL, 199, 205, 61, 17
+END
+
+207 DIALOGEX 0, 0, 224, 54
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | DS_MODALFRAME
+CAPTION "Updating Snake Grove"
+FONT 9, "Segoe UI"
+BEGIN
+    CTEXT "Downloading and verifying the update...", 208, 5, 19, 214, 20
 END

@@ -6,13 +6,13 @@ HOSTCC ?= cc
 FLAGS = -std=c11 -O2 -Wall -Wextra -Wpedantic
 CORE = game.c app.c save.c sound.c
 VIEW = art.c board.c pixel.c ui.c
-HDR = about.h cJSON.h game.h app.h save.h sound.h pixel.h
+HDR = version.h update.h about.h cJSON.h game.h app.h save.h sound.h pixel.h
 PROGRAM = SnakeGrove.exe
 .PHONY: all test preview clean
 all: $(PROGRAM)
-$(PROGRAM): windows.c about.c cJSON.c $(CORE) $(VIEW) $(HDR) resource.o
-	$(WINCC) $(FLAGS) -municode -mwindows -static -s -o $@ windows.c about.c cJSON.c $(CORE) $(VIEW) resource.o -lgdi32 -luser32 -lshell32 -lwinmm -lwinhttp -lm
-resource.o: grove.rc grove.manifest art/grove.ico
+$(PROGRAM): windows.c update.c about.c cJSON.c $(CORE) $(VIEW) $(HDR) resource.o
+	$(WINCC) $(FLAGS) -municode -mwindows -static -s -o $@ windows.c update.c about.c cJSON.c $(CORE) $(VIEW) resource.o -lgdi32 -luser32 -lshell32 -lwinmm -lwinhttp -lcrypt32 -lm
+resource.o: grove.rc version.h grove.manifest art/grove.ico
 	$(WINDRES) grove.rc -O coff -o $@
 test: tests/test.c $(CORE) $(VIEW) $(HDR)
 	$(HOSTCC) $(FLAGS) -D_POSIX_C_SOURCE=200809L -o grove-tests tests/test.c $(CORE) $(VIEW) -lm

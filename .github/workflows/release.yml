@@ -24,7 +24,7 @@ jobs:
         run: |
           $version = (Get-Item Source/SnakeGrove.exe).VersionInfo.ProductVersion
           if ($env:GITHUB_REF_TYPE -eq 'tag' -and $env:GITHUB_REF_NAME -ne "v$version") {
-            throw "Tag must match the product version v$version in Source/grove.rc"
+            throw "Tag must match the product version v$version in Source/version.h"
           }
           $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (!(Test-Path $compiler)) {
@@ -43,4 +43,3 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$env:GITHUB_REF_NAME" --verify-tag --generate-notes --title "Snake Grove $env:GITHUB_REF_NAME" dist/SnakeGrove.exe dist/SnakeGrove.sha256 dist/SnakeGrove-Online-Setup.exe dist/SnakeGrove-Offline-Setup.exe
-
