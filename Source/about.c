@@ -7,7 +7,7 @@
 #include "about.h"
 #include "cJSON.h"
 
-enum { DOWNLOAD = 201, EMAIL, LICENSE_KEY, STATUS_TEXT };
+enum { DOWNLOAD = 201, EMAIL, LICENSE_KEY, STATUS_TEXT, REPOSITORY, RELEASES };
 enum { UNAVAILABLE, INVALID_LICENSE, VALID_LICENSE };
 
 static DWORD licenseResult(char *reply, DWORD size) {
@@ -112,8 +112,13 @@ static INT_PTR CALLBACK aboutDialog(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     case IDCANCEL:
         EndDialog(w, 0);
         return TRUE;
+    case REPOSITORY:
+    case RELEASES:
     case DOWNLOAD:
-        if ((INT_PTR)ShellExecuteW(w, L"open", L"https://pulseware.online/snake-grove",
+        if ((INT_PTR)ShellExecuteW(w, L"open",
+                LOWORD(wp) == REPOSITORY ? L"https://github.com/lakshitha1992/SnakeGrove" :
+                LOWORD(wp) == RELEASES ? L"https://github.com/lakshitha1992/SnakeGrove/releases/latest" :
+                L"https://pulseware.online/snake-grove",
                                    NULL, NULL, SW_SHOWNORMAL) <= 32)
             MessageBoxW(w, L"Could not open your browser.", L"Snake Grove", MB_OK);
         return TRUE;

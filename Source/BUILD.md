@@ -55,3 +55,19 @@ segments. The first apple is in the launch lane. Later apples are selected from 
 To regenerate the included multi-size icon after changing the mascot, run
 `cc -std=c11 tools/icon.c art.c pixel.c -lm -o make-icon && ./make-icon` in this
 folder on a little-endian Linux system, then rebuild the game.
+
+## Windows installers and releases
+
+Build Source/SnakeGrove.exe first. From the project root, run
+`./installer/build.ps1 -Compiler "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"`
+in PowerShell using Inno Setup 6.7.4. Keep all four files in dist together.
+The online installer uses the latest stable GitHub release assets
+SnakeGrove.exe and SnakeGrove.sha256 (a single SHA-256 hex digest).
+The checksum detects incomplete or mismatched downloads. The release
+publisher is trusted for both files.
+
+For a new version update FILEVERSION, PRODUCTVERSION, both string versions
+and the About text in grove.rc. Update README.txt. Push the changes and
+a matching version tag such as v1.0.1. The Windows release workflow
+publishes all four assets. Running the workflow manually on a branch
+builds a test artifact without publishing a release.

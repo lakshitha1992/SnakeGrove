@@ -69,3 +69,13 @@ The uploaded game contained no saved records.
 SOURCE CODE
 The Source folder includes all C files, the Windows build script,
 an icon, tests and build instructions in BUILD.md.
+
+WINDOWS INSTALLERS AND UPDATES
+https://github.com/lakshitha1992/SnakeGrove/releases/latest
+
+SnakeGrove-Offline-Setup.exe includes the game and works without internet.
+SnakeGrove-Online-Setup.exe downloads the latest stable game from GitHub
+and checks its SHA-256 checksum before installation. Both installers use
+the same per-user location. Close the game before updating. Open About
+(F2) and choose Latest release to find updates, or rerun online setup.
+Uninstall from Windows Settings. Your scores stay in your profile.

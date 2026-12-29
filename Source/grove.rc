@@ -25,7 +25,7 @@ BEGIN
  END
 END
 
-200 DIALOGEX 0, 0, 273, 209
+200 DIALOGEX 0, 0, 273, 231
 STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
 CAPTION "About Snake Grove"
 FONT 9, "Segoe UI"
@@ -33,13 +33,15 @@ BEGIN
     LTEXT "Snake Grove  1.0   /   Pulseware", 211, 13, 10, 247, 12
     LTEXT "Collect apples and grow your snake in Classic, Trail and Rush.", 212, 13, 25, 247, 13
     PUSHBUTTON "https://pulseware.online/snake-grove", 201, 13, 41, 247, 18
-    GROUPBOX "Check your license", 213, 10, 68, 253, 107
-    LTEXT "Verify sends both fields to Pulseware. They are not saved.", 214, 19, 82, 235, 15
-    LTEXT "&Email", 215, 19, 103, 48, 12
-    EDITTEXT 202, 72, 100, 179, 15, ES_AUTOHSCROLL
-    LTEXT "License &key", 216, 19, 124, 52, 12
-    EDITTEXT 203, 72, 121, 179, 15, ES_PASSWORD | ES_AUTOHSCROLL
-    LTEXT "Optional. You can play offline.", 204, 19, 144, 229, 26
-    DEFPUSHBUTTON "&Verify", IDOK, 132, 183, 61, 17
-    PUSHBUTTON "Close", IDCANCEL, 199, 183, 61, 17
+    PUSHBUTTON "GitHub", 205, 13, 63, 120, 18
+    PUSHBUTTON "Latest release", 206, 140, 63, 120, 18
+    GROUPBOX "Check your license", 213, 10, 90, 253, 107
+    LTEXT "Verify sends both fields to Pulseware. They are not saved.", 214, 19, 104, 235, 15
+    LTEXT "&Email", 215, 19, 125, 48, 12
+    EDITTEXT 202, 72, 122, 179, 15, ES_AUTOHSCROLL
+    LTEXT "License &key", 216, 19, 146, 52, 12
+    EDITTEXT 203, 72, 143, 179, 15, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT "Optional. You can play offline.", 204, 19, 166, 229, 26
+    DEFPUSHBUTTON "&Verify", IDOK, 132, 205, 61, 17
+    PUSHBUTTON "Close", IDCANCEL, 199, 205, 61, 17
 END
