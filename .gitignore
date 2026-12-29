@@ -1,0 +1,28 @@
+# Compiled binaries and build artifacts
+*.exe
+*.o
+*.obj
+*.res
+*.lib
+*.pdb
+*.ilk
+*.exp
+.zig-cache/
+zig-out/
+
+# Local tests and previews
+/Source/grove-tests
+/Source/grove-preview
+/Source/preview.ppm
+
+# Player saves and backups
+highscores.json
+highscores.json.bak
+highscores.json.tmp
+
+# Local IDE and desktop files
+.vs/
+*.user
+Thumbs.db
+Desktop.ini
+.DS_Store

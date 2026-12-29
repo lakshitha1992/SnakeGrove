@@ -1,0 +1,45 @@
+#include <windows.h>
+101 ICON "art/grove.ico"
+1 RT_MANIFEST "grove.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040904B0"
+  BEGIN
+   VALUE "FileDescription", "Snake Grove"
+   VALUE "FileVersion", "1.0.0"
+   VALUE "InternalName", "SnakeGrove"
+   VALUE "OriginalFilename", "SnakeGrove.exe"
+   VALUE "ProductName", "Snake Grove"
+   VALUE "ProductVersion", "1.0.0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x409, 1200
+ END
+END
+
+200 DIALOGEX 0, 0, 273, 209
+STYLE DS_SETFONT | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU | DS_MODALFRAME
+CAPTION "About Snake Grove"
+FONT 9, "Segoe UI"
+BEGIN
+    LTEXT "Snake Grove  1.0   /   Pulseware", 211, 13, 10, 247, 12
+    LTEXT "Collect apples and grow your snake in Classic, Trail and Rush.", 212, 13, 25, 247, 13
+    PUSHBUTTON "https://pulseware.online/snake-grove", 201, 13, 41, 247, 18
+    GROUPBOX "Check your license", 213, 10, 68, 253, 107
+    LTEXT "Verify sends both fields to Pulseware. They are not saved.", 214, 19, 82, 235, 15
+    LTEXT "&Email", 215, 19, 103, 48, 12
+    EDITTEXT 202, 72, 100, 179, 15, ES_AUTOHSCROLL
+    LTEXT "License &key", 216, 19, 124, 52, 12
+    EDITTEXT 203, 72, 121, 179, 15, ES_PASSWORD | ES_AUTOHSCROLL
+    LTEXT "Optional. You can play offline.", 204, 19, 144, 229, 26
+    DEFPUSHBUTTON "&Verify", IDOK, 132, 183, 61, 17
+    PUSHBUTTON "Close", IDCANCEL, 199, 183, 61, 17
+END
